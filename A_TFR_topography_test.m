@@ -1,0 +1,171 @@
+clc;clear all;close all
+ft_defaults
+
+%%
+load('TFRwave_C_CAR_94_3s.mat')
+load('TFRwave_IC_CAR_94_3s.mat')
+
+% 
+cfg = [];
+cfg.baseline = [-0.5 0];
+cfg.baselinetype =   'relchange'; % 'absolute', 'relative', 'relchange', 'normchange' or 'db'
+cfg.parameter = 'powspctrm';
+for i = 1:length(TFRwave_C_CAR_94_3s)
+    TFRwave_C_CAR_94_3s{1,i} = ft_freqbaseline(cfg, TFRwave_C_CAR_94_3s{1,i});
+end
+for i = 1:length(TFRwave_IC_CAR_94_3s)
+    TFRwave_IC_CAR_94_3s{1,i} = ft_freqbaseline(cfg, TFRwave_IC_CAR_94_3s{1,i});
+end
+
+%%
+cfg = [];   
+cfg.keepindividual = 'yes';
+grandavg_C = ft_freqgrandaverage(cfg, TFRwave_C_CAR_94_3s{1,1}, TFRwave_C_CAR_94_3s{1,2}, TFRwave_C_CAR_94_3s{1,3},TFRwave_C_CAR_94_3s{1,4},...
+             TFRwave_C_CAR_94_3s{1,5},TFRwave_C_CAR_94_3s{1,6},TFRwave_C_CAR_94_3s{1,7},TFRwave_C_CAR_94_3s{1,8},TFRwave_C_CAR_94_3s{1,9},TFRwave_C_CAR_94_3s{1,10}, ...
+             TFRwave_C_CAR_94_3s{1,11},TFRwave_C_CAR_94_3s{1,12},TFRwave_C_CAR_94_3s{1,13},TFRwave_C_CAR_94_3s{1,14},TFRwave_C_CAR_94_3s{1,15}, ...
+             TFRwave_C_CAR_94_3s{1,16}, TFRwave_C_CAR_94_3s{1,17},TFRwave_C_CAR_94_3s{1,18},TFRwave_C_CAR_94_3s{1,19},TFRwave_C_CAR_94_3s{1,20}, ...
+             TFRwave_C_CAR_94_3s{1,21}, TFRwave_C_CAR_94_3s{1,22},TFRwave_C_CAR_94_3s{1,23},TFRwave_C_CAR_94_3s{1,24},TFRwave_C_CAR_94_3s{1,25}, ...
+             TFRwave_C_CAR_94_3s{1,26}, TFRwave_C_CAR_94_3s{1,27},TFRwave_C_CAR_94_3s{1,28},TFRwave_C_CAR_94_3s{1,29},TFRwave_C_CAR_94_3s{1,30}, ...
+             TFRwave_C_CAR_94_3s{1,31}, TFRwave_C_CAR_94_3s{1,32},TFRwave_C_CAR_94_3s{1,33},TFRwave_C_CAR_94_3s{1,34},TFRwave_C_CAR_94_3s{1,35}, ...
+             TFRwave_C_CAR_94_3s{1,36}, TFRwave_C_CAR_94_3s{1,37},TFRwave_C_CAR_94_3s{1,38},TFRwave_C_CAR_94_3s{1,39},TFRwave_C_CAR_94_3s{1,40}, ...
+             TFRwave_C_CAR_94_3s{1,41}, TFRwave_C_CAR_94_3s{1,42},TFRwave_C_CAR_94_3s{1,43},TFRwave_C_CAR_94_3s{1,44},TFRwave_C_CAR_94_3s{1,45}, ...
+             TFRwave_C_CAR_94_3s{1,46}, TFRwave_C_CAR_94_3s{1,47},TFRwave_C_CAR_94_3s{1,48},TFRwave_C_CAR_94_3s{1,49},TFRwave_C_CAR_94_3s{1,50}, ...
+             TFRwave_C_CAR_94_3s{1,51}, TFRwave_C_CAR_94_3s{1,52},TFRwave_C_CAR_94_3s{1,53},TFRwave_C_CAR_94_3s{1,54},TFRwave_C_CAR_94_3s{1,55}, ...
+             TFRwave_C_CAR_94_3s{1,56}, TFRwave_C_CAR_94_3s{1,57},TFRwave_C_CAR_94_3s{1,58},TFRwave_C_CAR_94_3s{1,59},TFRwave_C_CAR_94_3s{1,60}, ...
+             TFRwave_C_CAR_94_3s{1,61}, TFRwave_C_CAR_94_3s{1,62},TFRwave_C_CAR_94_3s{1,63},TFRwave_C_CAR_94_3s{1,64},TFRwave_C_CAR_94_3s{1,65}, ...
+             TFRwave_C_CAR_94_3s{1,66}, TFRwave_C_CAR_94_3s{1,67},TFRwave_C_CAR_94_3s{1,68},TFRwave_C_CAR_94_3s{1,69},TFRwave_C_CAR_94_3s{1,70}, ...
+             TFRwave_C_CAR_94_3s{1,71}, TFRwave_C_CAR_94_3s{1,72},TFRwave_C_CAR_94_3s{1,73},TFRwave_C_CAR_94_3s{1,74},TFRwave_C_CAR_94_3s{1,75}, ...
+             TFRwave_C_CAR_94_3s{1,76}, TFRwave_C_CAR_94_3s{1,77},TFRwave_C_CAR_94_3s{1,78},TFRwave_C_CAR_94_3s{1,79},TFRwave_C_CAR_94_3s{1,80}, ...
+             TFRwave_C_CAR_94_3s{1,81}, TFRwave_C_CAR_94_3s{1,82},TFRwave_C_CAR_94_3s{1,83},TFRwave_C_CAR_94_3s{1,84},TFRwave_C_CAR_94_3s{1,85}, ...
+             TFRwave_C_CAR_94_3s{1,86}, TFRwave_C_CAR_94_3s{1,87},TFRwave_C_CAR_94_3s{1,88},TFRwave_C_CAR_94_3s{1,89},TFRwave_C_CAR_94_3s{1,90}, ...
+             TFRwave_C_CAR_94_3s{1,91}, TFRwave_C_CAR_94_3s{1,92},TFRwave_C_CAR_94_3s{1,93},TFRwave_C_CAR_94_3s{1,94});
+grandavg_IC = ft_freqgrandaverage(cfg, TFRwave_IC_CAR_94_3s{1,1}, TFRwave_IC_CAR_94_3s{1,2}, TFRwave_IC_CAR_94_3s{1,3},TFRwave_IC_CAR_94_3s{1,4},...
+             TFRwave_IC_CAR_94_3s{1,5},TFRwave_IC_CAR_94_3s{1,6},TFRwave_IC_CAR_94_3s{1,7},TFRwave_IC_CAR_94_3s{1,8},TFRwave_IC_CAR_94_3s{1,9},TFRwave_IC_CAR_94_3s{1,10}, ...
+             TFRwave_IC_CAR_94_3s{1,11},TFRwave_IC_CAR_94_3s{1,12},TFRwave_IC_CAR_94_3s{1,13},TFRwave_IC_CAR_94_3s{1,14},TFRwave_IC_CAR_94_3s{1,15}, ...
+             TFRwave_IC_CAR_94_3s{1,16}, TFRwave_IC_CAR_94_3s{1,17},TFRwave_IC_CAR_94_3s{1,18},TFRwave_IC_CAR_94_3s{1,19},TFRwave_IC_CAR_94_3s{1,20}, ...
+             TFRwave_IC_CAR_94_3s{1,21}, TFRwave_IC_CAR_94_3s{1,22},TFRwave_IC_CAR_94_3s{1,23},TFRwave_IC_CAR_94_3s{1,24},TFRwave_IC_CAR_94_3s{1,25}, ...
+             TFRwave_IC_CAR_94_3s{1,26}, TFRwave_IC_CAR_94_3s{1,27},TFRwave_IC_CAR_94_3s{1,28},TFRwave_IC_CAR_94_3s{1,29},TFRwave_IC_CAR_94_3s{1,30}, ...
+             TFRwave_IC_CAR_94_3s{1,31}, TFRwave_IC_CAR_94_3s{1,32},TFRwave_IC_CAR_94_3s{1,33},TFRwave_IC_CAR_94_3s{1,34},TFRwave_IC_CAR_94_3s{1,35}, ...
+             TFRwave_IC_CAR_94_3s{1,36}, TFRwave_IC_CAR_94_3s{1,37},TFRwave_IC_CAR_94_3s{1,38},TFRwave_IC_CAR_94_3s{1,39},TFRwave_IC_CAR_94_3s{1,40}, ...
+             TFRwave_IC_CAR_94_3s{1,41}, TFRwave_IC_CAR_94_3s{1,42},TFRwave_IC_CAR_94_3s{1,43},TFRwave_IC_CAR_94_3s{1,44},TFRwave_IC_CAR_94_3s{1,45}, ...
+             TFRwave_IC_CAR_94_3s{1,46}, TFRwave_IC_CAR_94_3s{1,47},TFRwave_IC_CAR_94_3s{1,48},TFRwave_IC_CAR_94_3s{1,49},TFRwave_IC_CAR_94_3s{1,50}, ...
+             TFRwave_IC_CAR_94_3s{1,51}, TFRwave_IC_CAR_94_3s{1,52},TFRwave_IC_CAR_94_3s{1,53},TFRwave_IC_CAR_94_3s{1,54},TFRwave_IC_CAR_94_3s{1,55}, ...
+             TFRwave_IC_CAR_94_3s{1,56}, TFRwave_IC_CAR_94_3s{1,57},TFRwave_IC_CAR_94_3s{1,58},TFRwave_IC_CAR_94_3s{1,59},TFRwave_IC_CAR_94_3s{1,60}, ...
+             TFRwave_IC_CAR_94_3s{1,61}, TFRwave_IC_CAR_94_3s{1,62},TFRwave_IC_CAR_94_3s{1,63},TFRwave_IC_CAR_94_3s{1,64},TFRwave_IC_CAR_94_3s{1,65}, ...
+             TFRwave_IC_CAR_94_3s{1,66}, TFRwave_IC_CAR_94_3s{1,67},TFRwave_IC_CAR_94_3s{1,68},TFRwave_IC_CAR_94_3s{1,69},TFRwave_IC_CAR_94_3s{1,70}, ...
+             TFRwave_IC_CAR_94_3s{1,71}, TFRwave_IC_CAR_94_3s{1,72},TFRwave_IC_CAR_94_3s{1,73},TFRwave_IC_CAR_94_3s{1,74},TFRwave_IC_CAR_94_3s{1,75}, ...
+             TFRwave_IC_CAR_94_3s{1,76}, TFRwave_IC_CAR_94_3s{1,77},TFRwave_IC_CAR_94_3s{1,78},TFRwave_IC_CAR_94_3s{1,79},TFRwave_IC_CAR_94_3s{1,80}, ...
+             TFRwave_IC_CAR_94_3s{1,81}, TFRwave_IC_CAR_94_3s{1,82},TFRwave_IC_CAR_94_3s{1,83},TFRwave_IC_CAR_94_3s{1,84},TFRwave_IC_CAR_94_3s{1,85}, ...
+             TFRwave_IC_CAR_94_3s{1,86}, TFRwave_IC_CAR_94_3s{1,87},TFRwave_IC_CAR_94_3s{1,88},TFRwave_IC_CAR_94_3s{1,89},TFRwave_IC_CAR_94_3s{1,90}, ...
+             TFRwave_IC_CAR_94_3s{1,91}, TFRwave_IC_CAR_94_3s{1,92},TFRwave_IC_CAR_94_3s{1,93},TFRwave_IC_CAR_94_3s{1,94}); 
+         
+%%
+cfg = [];
+cfg.latency          = [0.3 0.65];
+cfg.frequency        = [4 12];
+cfg.avgovertime = 'yes'; 
+cfg.avgoverfreq = 'yes';
+cfg.method           = 'montecarlo';
+cfg.statistic        = 'ft_statfun_depsamplesT'; 
+cfg.correctm         = 'cluster';
+cfg.clusteralpha     = 0.00000001; 
+cfg.clusterstatistic = 'maxsum';
+cfg.minnbchan        = 0;
+cfg.clustertail      = 0;
+cfg.tail             = 0;
+cfg.alpha            = 0.000001; 
+cfg.numrandomization = 5000;
+
+% 
+cfg_neighb = [];
+cfg_neighb.method    = 'triangulation';
+cfg_neighb.layout       = 'standard_1005.elc';
+cfg.neighbours       = ft_prepare_neighbours(cfg_neighb, grandavg_C);
+ft_neighbourplot(cfg_neighb, grandavg_C)
+
+subj = 94; %被试数目（组内）
+design = zeros(2,2*subj);
+for i = 1:subj
+  design(1,i) = i;
+end
+for i = 1:subj
+  design(1,subj+i) = i;
+end
+design(2,1:subj)        = 1;
+design(2,subj+1:2*subj) = 2;
+
+cfg.design   = design;
+cfg.uvar     = 1; %被试变量第一行
+cfg.ivar     = 2; %自变量第二行
+
+[stat] = ft_freqstatistics(cfg, grandavg_IC, grandavg_C);
+         
+%%
+cfg = [];
+cfg.alpha  = 0.001
+cfg.parameter = 'stat';
+cfg.layout = 'standard_1005.elc';
+cfg.subplotsize = [1 1];
+cfg.highlightseries = {'on', 'on', 'on', 'on', 'on'}; 
+ft_clusterplot(cfg, stat);colorbar;caxis([-6 6])
+
+% 
+h = colorbar;
+h.FontSize = 20;  
+h.Label.String = 't value'
+
+
+%% IC条件、C条件各自的时频地形图
+% ==== 平均 IC 条件 ====
+num_subjects = length(TFRwave_IC_CAR_94_1_30);  % 假设有94个被试
+
+% 初始化
+avg_powspctrm_IC = zeros(size(TFRwave_IC_CAR_94_1_30{1}.powspctrm));
+
+for i = 1:num_subjects
+    avg_powspctrm_IC = avg_powspctrm_IC + TFRwave_IC_CAR_94_1_30{i}.powspctrm / num_subjects;
+end
+
+% 构建 avg_data_IC
+avg_data_IC = TFRwave_IC_CAR_94_1_30{1};  
+avg_data_IC.powspctrm = avg_powspctrm_IC;
+
+% ====  C  ====
+avg_powspctrm_C = zeros(size(TFRwave_C_CAR_94_1_30{1}.powspctrm));
+
+for i = 1:num_subjects
+    avg_powspctrm_C = avg_powspctrm_C + TFRwave_C_CAR_94_1_30{i}.powspctrm / num_subjects;
+end
+
+% 构建 avg_data_C
+avg_data_C = TFRwave_C_CAR_94_1_30{1};
+avg_data_C.powspctrm = avg_powspctrm_C;
+
+% ==== 设置画图参数 ====
+cfg = [];
+cfg.xlim        = [0.3 0.65];            
+cfg.ylim        = [4 12];                 
+cfg.zlim        = [-0.4 0.4];             
+cfg.layout      = 'standard_1005.elc';   
+cfg.parameter   = 'powspctrm';
+cfg.baseline    = 'yes';                   
+cfg.colorbar    = 'yes';
+cfg.interactive = 'no';                   
+cfg.comment     = 'no';                  
+
+% ==== IC ====
+figure;
+ft_topoplotTFR(cfg, avg_data_IC);
+title('IC Condition (0.3–0.65 s, 4–12 Hz)', 'FontSize', 16);
+h = colorbar;
+h.FontSize = 18;
+ylabel(h, 'Power (\muV^2/Hz)', 'FontSize', 18);  
+
+% ==== 画 C 条件 ====
+figure;
+ft_topoplotTFR(cfg, avg_data_C);
+title('C Condition (0.3–0.65 s, 4–12 Hz)', 'FontSize', 16);
+h = colorbar;
+h.FontSize = 18;
+ylabel(h, 'Power (\muV^2/Hz)', 'FontSize', 18);  
+
